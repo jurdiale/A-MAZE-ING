@@ -91,7 +91,7 @@ def render_maze(
             canvas[ay + by + 1][ax + bx + 1] = "path"
 
     canvas[2 * gen.entry[1] + 1][2 * gen.entry[0] + 1] = "entry"
-    canvas[2 * gen.exit[1] + 1][2 * gen.exit[0] + 1] = "exit"
+    canvas[2 * gen.exit_[1] + 1][2 * gen.exit_[0] + 1] = "exit"
 
     tiles = {
         "wall": paint(wall_code),
