@@ -2,7 +2,7 @@
 import random
 from collections import deque
 
-from constants import (
+from .constants import (
     NORTH,
     EAST,
     SOUTH,
