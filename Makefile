@@ -26,3 +26,7 @@ lint:
 lint-strict:
 	$(PYTHON) -m flake8 .
 	$(PYTHON) -m mypy . --strict
+
+build:
+	$(PYTHON) -m build
+	cp dist/mazegen-*.whl dist/mazegen-*.tar.gz .
