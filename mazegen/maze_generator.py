@@ -417,7 +417,7 @@ class MazeGenerator:
 
         if len(self.dead_ends()) > 2:
             print(
-                "Warning: Pac-Man maze contains more than "si
+                "Warning: Pac-Man maze contains more than "
                 "two dead ends."
             )
 
