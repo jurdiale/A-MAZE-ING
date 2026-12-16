@@ -165,12 +165,6 @@ def run_menu(
                 )
             )
 
-            if not gen.pattern_drawn:
-                print(
-                    "Warning: the maze is too small to draw "
-                    "the 42 pattern (minimum 9x7)."
-                )
-
             state = "visible" if show_path else "hidden"
 
             print(

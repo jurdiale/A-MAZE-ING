@@ -27,12 +27,13 @@ def write_output(gen: MazeGenerator, path: str) -> None:
             file.write(row + "\n")
         file.write("\n")
         file.write(f"{gen.entry[0]},{gen.entry[1]}\n")
-        file.write(f"{gen.exit[0]},{gen.exit[1]}\n")
+        file.write(f"{gen.exit_[0]},{gen.exit_[1]}\n")
         file.write(gen.solution + "\n")
 
 
 def main(argv: list[str]) -> int:
-    """Entry point. Returns 0 if everything goes well, and 1 if an error occurs."""
+    """Entry point. Returns 0 if everything goes well,
+    and 1 if an error occurs."""
     if len(argv) != 2:
         print("Usage: python3 a_maze_ing.py config.txt", file=sys.stderr)
         return 1

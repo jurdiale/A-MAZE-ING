@@ -1,0 +1,9 @@
+# Configuración por defecto de A-Maze-ing
+WIDTH=20
+HEIGHT=15
+ENTRY=0,0
+EXIT=19,14
+OUTPUT_FILE=maze.txt
+PERFECT=False
+# Opcional: fija la semilla para repetir siempre el mismo laberinto
+SEED=42
