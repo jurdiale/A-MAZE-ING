@@ -58,7 +58,6 @@ class MazeGenerator:
 
         self.check_parameters()
 
-
     def check_parameters(self) -> None:
         """Validate the maze configuration."""
 
@@ -97,10 +96,9 @@ class MazeGenerator:
         if type(self.seed) is not int or not (0 <= self.seed < 2**32):
             raise ValueError("Seed must be an integer between 0 and 2^32 - 1.")
 
-
     def generate(self) -> None:
         """Generate the maze and calculate its solution."""
-        
+
         self.grid = [
             [ALL_WALLS for _ in range(self.width)]
             for _ in range(self.height)
@@ -126,12 +124,10 @@ class MazeGenerator:
 
         self.find_solution()
 
-
     def has_wall(self, x: int, y: int, direction: int) -> bool:
         """Check whether a cell has a wall in a given direction."""
 
         return (self.grid[y][x] & direction) != 0
-
 
     def open(self, x: int, y: int, direction: int) -> None:
         """Open a wall between two adjacent cells."""
@@ -153,7 +149,7 @@ class MazeGenerator:
             print("Direction:", direction)
             raise ValueError("Neighbour cell is outside the maze.")
 
-          # Check grid dimensions
+        # Check grid dimensions
         if len(self.grid) != self.height:
             raise ValueError("Incorrect number of grid rows.")
 
@@ -162,7 +158,6 @@ class MazeGenerator:
 
         self.grid[y][x] &= ~direction
         self.grid[ny][nx] &= ~OPPOSITE[direction]
-
 
     def close(self, x: int, y: int, direction: int) -> None:
         """Close a wall between two adjacent cells."""
@@ -174,7 +169,6 @@ class MazeGenerator:
         self.grid[y][x] |= direction
         self.grid[ny][nx] |= OPPOSITE[direction]
 
-
     def is_free(self, x: int, y: int) -> bool:
         """Check whether a cell is inside the maze and not blocked."""
 
@@ -183,7 +177,6 @@ class MazeGenerator:
             and 0 <= y < self.height
             and (x, y) not in self.pattern_cells
         )
-
 
     def open_count(self, x: int, y: int) -> int:
         """Count the open doors of a cell."""
@@ -195,7 +188,6 @@ class MazeGenerator:
             for direction in directions
         )
 
-
     def to_hex_rows(self) -> list[str]:
         """Convert each grid row into uppercase hexadecimal characters."""
 
@@ -203,7 +195,6 @@ class MazeGenerator:
             "".join(format(cell, "X") for cell in row)
             for row in self.grid
         ]
-
 
     def dead_ends(self) -> list[tuple[int, int]]:
         """Return free cells with exactly one open door."""
@@ -220,7 +211,6 @@ class MazeGenerator:
                     dead_ends.append((x, y))
 
         return dead_ends
-
 
     def count_loops(self) -> int:
         """Calculate the number of independent cycles in the maze."""
@@ -246,7 +236,6 @@ class MazeGenerator:
             return 0
 
         return doors - free + 1
-
 
     def place_pattern(self) -> None:
         """Place the 42 pattern in the center of the maze."""
@@ -287,7 +276,6 @@ class MazeGenerator:
         self.pattern_cells = cells
         self.pattern_drawn = True
 
-
     def carve(self) -> None:
         """Generate the maze using randomized DFS and backtracking."""
 
@@ -323,7 +311,6 @@ class MazeGenerator:
         if len(visited) != expected_cells:
             raise ValueError("Cells cannot be connected.")
 
-
     def free_cells(self) -> list[tuple[int, int]]:
         """Return all free cells in the maze."""
 
@@ -334,13 +321,11 @@ class MazeGenerator:
             if self.is_free(x, y)
         ]
 
-
     def shuffled(self, items: list) -> list:
         """Shuffle a list using the maze random generator."""
 
         self.rng.shuffle(items)
         return items
-
 
     def open_random_wall(self, x: int, y: int) -> bool:
         """Open a random valid wall without creating a 3x3 open block."""
@@ -368,7 +353,6 @@ class MazeGenerator:
             return True
 
         return False
-
 
     def add_loops(self) -> None:
         """Add alternative paths and reduce dead ends."""
@@ -421,7 +405,6 @@ class MazeGenerator:
                 "two dead ends."
             )
 
-
     def makes_open_block(
         self,
         x1: int,
@@ -439,7 +422,6 @@ class MazeGenerator:
                     return True
 
         return False
-
 
     def block_is_open(self, left: int, top: int) -> bool:
         """Check whether all internal walls of a 3x3 block are open."""
@@ -464,11 +446,15 @@ class MazeGenerator:
 
         return True
 
-
     def find_solution(self) -> None:
         """Find the shortest path using BFS."""
 
-        came_from = {self.entry: None}
+        came_from: dict[
+            tuple[int, int],
+            tuple[tuple[int, int], int] | None
+        ] = {
+            self.entry: None
+        }
         queue = deque([self.entry])
 
         while queue:
@@ -496,7 +482,7 @@ class MazeGenerator:
         if self.exit_ not in came_from:
             raise ValueError("No path between entry and exit.")
 
-        letters = []
+        letters: list[str] = []
         cells = [self.exit_]
 
         step = came_from[self.exit_]
@@ -512,7 +498,6 @@ class MazeGenerator:
 
         self.solution = "".join(reversed(letters))
         self.solution_cells = list(reversed(cells))
-
 
     def check_connectivity(self) -> bool:
         """Check that all free cells are connected."""
@@ -548,7 +533,6 @@ class MazeGenerator:
                 queue.append(next_cell)
 
         return len(visited) == len(free_cells)
-
 
     def check_pacman_positions(self) -> bool:
         """Check that the four corners and centre are open corridors."""
