@@ -313,6 +313,10 @@ def validate_config(
             raise InvalidValue(
                 "SEED must be an integer."
             ) from None
+        if not 0 <= seed < 2**32:
+            raise InvalidValue(
+                "SEED must be between 0 and 2^32 - 1."
+        )
 
     # Create and return the validated configuration object.
     return Config(
