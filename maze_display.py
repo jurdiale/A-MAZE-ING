@@ -2,8 +2,7 @@
 
 from typing import Callable
 
-from mazegen import MazeGenerator
-from mazegen.constants import EAST, SOUTH
+from mazegen import EAST, SOUTH, MazeGenerator
 
 # ANSI terminal control codes
 RESET = "\033[0m"
