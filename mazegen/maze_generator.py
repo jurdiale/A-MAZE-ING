@@ -25,6 +25,7 @@ class MazeGenerator:
         perfect: bool,
         seed: int | None
     ) -> None:
+        """Initialize the maze generator with its configuration."""
 
         # Basic configuration
         self.width = width
@@ -98,7 +99,8 @@ class MazeGenerator:
 
 
     def generate(self) -> None:
-
+        """Generate the maze and calculate its solution."""
+        
         self.grid = [
             [ALL_WALLS for _ in range(self.width)]
             for _ in range(self.height)
@@ -151,12 +153,12 @@ class MazeGenerator:
             print("Direction:", direction)
             raise ValueError("Neighbour cell is outside the maze.")
 
-        # Debug: check grid dimensions
+          # Check grid dimensions
         if len(self.grid) != self.height:
-            print("Incorrect number of grid rows:", len(self.grid))
+            raise ValueError("Incorrect number of grid rows.")
 
         if len(self.grid[y]) != self.width:
-            print("Incorrect number of columns:", len(self.grid[y]))
+            raise ValueError("Incorrect number of columns.")
 
         self.grid[y][x] &= ~direction
         self.grid[ny][nx] &= ~OPPOSITE[direction]
@@ -415,7 +417,7 @@ class MazeGenerator:
 
         if len(self.dead_ends()) > 2:
             print(
-                "Warning: Pac-Man maze contains more than "
+                "Warning: Pac-Man maze contains more than "si
                 "two dead ends."
             )
 
@@ -546,29 +548,6 @@ class MazeGenerator:
                 queue.append(next_cell)
 
         return len(visited) == len(free_cells)
-
-
-    def check_pacman_positions(self) -> bool:
-        """Check that the four corners and centre are open corridors."""
-
-        positions = [
-            (0, 0),
-            (self.width - 1, 0),
-            (0, self.height - 1),
-            (self.width - 1, self.height - 1),
-            self.centre
-        ]
-
-        for x, y in positions:
-
-            if not self.is_free(x, y):
-                return False
-
-            if self.open_count(x, y) == 0:
-                return False
-
-        return True
-
 
 
     def check_pacman_positions(self) -> bool:
