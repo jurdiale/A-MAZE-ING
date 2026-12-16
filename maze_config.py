@@ -7,6 +7,7 @@ from dataclasses import dataclass
 # CUSTOM EXCEPTIONS
 # --------------------------------------------------
 
+
 class ConfigError(Exception):
     """Base exception for configuration-related errors."""
 
@@ -63,6 +64,7 @@ Cell = tuple[int, int]
 # --------------------------------------------------
 # VALIDATED CONFIGURATION TYPE
 # --------------------------------------------------
+
 
 @dataclass(frozen=True)
 class Config:
@@ -141,7 +143,7 @@ def load_config(path: str) -> Config:
 
     # Send the lines to the parser for processing and validation.
     return parse_config(lines)
-    
+
 
 def parse_config(lines: list[str]) -> Config:
     """
@@ -315,8 +317,7 @@ def validate_config(
             ) from None
         if not 0 <= seed < 2**32:
             raise InvalidValue(
-                "SEED must be between 0 and 2^32 - 1."
-        )
+                "SEED must be between 0 and 2^32 - 1.")
 
     # Create and return the validated configuration object.
     return Config(
