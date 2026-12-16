@@ -1,6 +1,7 @@
 
 import random
 from collections import deque
+from typing import TypeVar
 
 from .constants import (
     NORTH,
@@ -13,6 +14,8 @@ from .constants import (
     LETTERS,
     PATTERN_42
 )
+
+T = TypeVar("T")
 
 
 class MazeGenerator:
@@ -321,7 +324,7 @@ class MazeGenerator:
             if self.is_free(x, y)
         ]
 
-    def shuffled(self, items: list) -> list:
+    def shuffled(self, items: list[T]) -> list[T]:
         """Shuffle a list using the maze random generator."""
 
         self.rng.shuffle(items)
